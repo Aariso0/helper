@@ -93,20 +93,9 @@ class ExamResultViewModel(
 
     /** Updates a subject's mark totals; existing marks above the new total are lowered. */
     fun updateSubject(subject: ExamSubject, maxMarks: String, passMarks: String) {
-        val max = maxMarks.toIntOrNull() ?: return
-        if (max <= 0) return
-        val pass = (passMarks.toIntOrNull() ?: 0).coerceIn(0, max)
+        val updated = buildUpdatedSubject(subject, maxMarks, passMarks) ?: return
         viewModelScope.launch {
-            examRepository.updateSubject(
-                subject.copy(
-                    title = subject.title?.trim()?.ifEmpty { null },
-                    teacherName = subject.teacherName?.trim()?.ifEmpty { null },
-                    teacherDesignation = subject.teacherDesignation?.trim()?.ifEmpty { null },
-                    employeeType = subject.employeeType?.trim()?.ifEmpty { null },
-                ),
-                max,
-                pass,
-            )
+            examRepository.updateSubject(updated, updated.maxMarks, updated.passMarks)
         }
     }
 
@@ -180,6 +169,29 @@ class ExamResultViewModel(
         viewModelScope.launch {
             examRepository.getById(examId)?.let { examRepository.deleteExam(it) }
             onDeleted()
+        }
+    }
+
+    companion object {
+        internal fun buildUpdatedSubject(
+            subject: ExamSubject,
+            maxMarks: String,
+            passMarks: String,
+        ): ExamSubject? {
+            val trimmedName = subject.name.trim()
+            if (trimmedName.isEmpty()) return null
+            val max = maxMarks.toIntOrNull() ?: return null
+            if (max <= 0) return null
+            val pass = (passMarks.toIntOrNull() ?: 0).coerceIn(0, max)
+            return subject.copy(
+                name = trimmedName,
+                maxMarks = max,
+                passMarks = pass,
+                title = subject.title?.trim()?.ifEmpty { null },
+                teacherName = subject.teacherName?.trim()?.ifEmpty { null },
+                teacherDesignation = subject.teacherDesignation?.trim()?.ifEmpty { null },
+                employeeType = subject.employeeType?.trim()?.ifEmpty { null },
+            )
         }
     }
 }
