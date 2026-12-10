@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Helper — Teacher Classroom App for Android</title>
+  <meta name="description" content="Attendance, student feedback, homework, parent logs, exam marks, and 3-page PDF result sheets in one offline Android app.">
+  <meta name="theme-color" content="#070709">
+  <meta property="og:title" content="Helper — Teacher Classroom App for Android">
+  <meta property="og:description" content="A local, on-device Android app for one teacher — faster and simpler than an Excel sheet.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/png" href="assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient-stage" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <nav class="nav-shell" aria-label="Primary navigation">
+      <a href="#top" class="brand-link">
+        <img src="assets/logo.png" alt="Helper app icon" width="28" height="28" class="brand-icon">
+        <span class="brand-name">Helper</span>
+      </a>
+
+      <div class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#screenshots">Screenshots</a>
+        <a href="#offline">Offline</a>
+        <a href="https://github.com/Aariso0/helper/releases" target="_blank" rel="noopener noreferrer">Releases</a>
+      </div>
+
+      <div class="nav-actions">
+        <a href="https://github.com/Aariso0/helper" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="View source on GitHub">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/>
+            <path d="M9 18c-4.51 2-5-2-7-2"/>
+          </svg>
+        </a>
+        <a href="https://github.com/Aariso0/helper/releases/latest" class="btn btn-primary btn-sm" data-apk-download>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          <span>Download APK</span>
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1>Your classroom, faster than Excel.</h1>
+          <p class="hero-lead">
+            Attendance, student feedback, homework, parent logs, exam marks, and 3-page PDF result sheets in one local Android app. No accounts, no cloud sync, and zero internet permission.
+          </p>
+
+          <div class="hero-actions">
+            <a href="https://github.com/Aariso0/helper/releases/latest" class="btn btn-primary btn-lg" data-apk-download>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              <span>Download APK</span>
+              <span class="version-pill" data-release-tag>v1.3.4</span>
+            </a>
+
+            <a href="https://github.com/Aariso0/helper" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-lg">
+              <span>View on GitHub</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17 17 7"/>
+                <path d="M7 7h10v10"/>
+              </svg>
+            </a>
+          </div>
+
+          <p class="hero-meta" data-release-meta>
+            Android 7.0+ · Signed Release APK · 100% Offline
+          </p>
+
+          <div class="command-bar" role="region" aria-label="Classroom quick actions">
+            <div class="command-bar-header">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"/>
+                <path d="m21 21-4.3-4.3"/>
+              </svg>
+              <span class="command-bar-input" id="command-preview-title">Tap only absentees — everyone starts Present</span>
+              <kbd class="kbd-hint">Today</kbd>
+            </div>
+            <div class="command-list" role="tablist" aria-label="Preview classroom workflows">
+              <button type="button" class="command-item is-active" role="tab" aria-selected="true" data-cmd-title="Tap only absentees — everyone starts Present" data-cmd-detail="Long-press for Late or Excused, edit past dates, and undo in one tap.">
+                <span class="cmd-name">Take Attendance</span>
+                <span class="cmd-tag">1 tap</span>
+              </button>
+              <button type="button" class="command-item" role="tab" aria-selected="false" data-cmd-title="Enter marks one subject at a time, mark ABT" data-cmd-detail="Automatic totals, percentages, pass/fail status, and class rank.">
+                <span class="cmd-name">Enter Exam Marks</span>
+                <span class="cmd-tag">ABT ready</span>
+              </button>
+              <button type="button" class="command-item" role="tab" aria-selected="false" data-cmd-title="Export 3-page PDF & live-formula Excel" data-cmd-detail="Portrait marks statement, landscape summary, and subject-teacher sheets.">
+                <span class="cmd-name">Export Result Sheets</span>
+                <span class="cmd-tag">PDF + XLSX</span>
+              </button>
+              <button type="button" class="command-item" role="tab" aria-selected="false" data-cmd-title="Share homework & log parent outreach" data-cmd-detail="Attach files or photos, use announcement templates, and keep a contact log.">
+                <span class="cmd-name">Homework & Parents</span>
+                <span class="cmd-tag">Share sheet</span>
+              </button>
+            </div>
+            <p class="command-bar-foot" id="command-preview-detail">Long-press for Late or Excused, edit past dates, and undo in one tap.</p>
+          </div>
+        </div>
+
+        <div class="hero-device">
+          <div class="device-frame device-frame-hero">
+            <div class="device-bezel">
+              <div class="device-camera" aria-hidden="true"></div>
+              <div class="device-screen" data-slot="01-today">
+                <img src="screenshots/01-today.png" alt="Helper Today home screen showing bottom navigation and daily classroom overview" loading="eager">
+                <div class="slot-placeholder">
+                  <div class="slot-badge">Screenshot Slot 01</div>
+                  <p class="slot-title">Today Home Screen</p>
+                  <p class="slot-desc">Add <code>website/screenshots/01-today.png</code> to display your Today dashboard with bottom navigation.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Built for the pace of a real school day.</h2>
+          <p>Every workflow is tuned to beat a spreadsheet on a phone screen with one hand.</p>
+        </div>
+
+        <div id="screenshots" class="showcase-stack">
+          <article class="showcase-panel">
+            <div class="showcase-copy">
+              <div class="feature-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 11l3 3L22 4"/>
+                  <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+                </svg>
+              </div>
+              <h3>Attendance in seconds</h3>
+              <p>Every student starts Present. Tap only the absentees, long-press for Late or Excused, jump back to edit past dates, and undo mistakes from the snackbar.</p>
+              <ul class="spec-list">
+                <li>Live present, absent, and late counters</li>
+                <li>One-tap undo snackbar on every change</li>
+                <li>Editable history for past school days</li>
+              </ul>
+            </div>
+            <div class="showcase-device">
+              <div class="device-frame">
+                <div class="device-bezel">
+                  <div class="device-camera" aria-hidden="true"></div>
+                  <div class="device-screen" data-slot="02-attendance">
+                    <img src="screenshots/02-attendance.png" alt="Attendance marking screen with student list and live counters" loading="lazy">
+                    <div class="slot-placeholder">
+                      <div class="slot-badge">Screenshot Slot 02</div>
+                      <p class="slot-title">Attendance Marking</p>
+                      <p class="slot-desc">Add <code>website/screenshots/02-attendance.png</code> showing absentee toggles and live counters.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="showcase-panel showcase-panel-reverse">
+            <div class="showcase-copy">
+              <div class="feature-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 3v18h18"/>
+                  <path d="M18 17V9"/>
+                  <path d="M13 17V5"/>
+                  <path d="M8 17v-3"/>
+                </svg>
+              </div>
+              <h3>Exams, marks, and automatic rank</h3>
+              <p>Create an exam or import one from Excel, then enter marks one subject at a time. Mark absent students as <code>ABT</code> and let the app compute totals, percentages, pass/fail, and rank.</p>
+              <ul class="spec-list">
+                <li>Subject-by-subject rapid mark entry</li>
+                <li>Dedicated <code>ABT</code> absentee handling</li>
+                <li>Instant class ranking and pass/fail breakdown</li>
+              </ul>
+            </div>
+            <div class="showcase-device">
+              <div class="device-frame">
+                <div class="device-bezel">
+                  <div class="device-camera" aria-hidden="true"></div>
+                  <div class="device-screen" data-slot="03-exams-results">
+                    <img src="screenshots/03-exams-results.png" alt="Exams and results screen showing subject mark entry and student rank" loading="lazy">
+                    <div class="slot-placeholder">
+                      <div class="slot-badge">Screenshot Slot 03</div>
+                      <p class="slot-title">Exams &amp; Results</p>
+                      <p class="slot-desc">Add <code>website/screenshots/03-exams-results.png</code> showing mark entry or ranked results.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="showcase-panel">
+            <div class="showcase-copy">
+              <div class="feature-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                  <polyline points="14 2 14 8 20 8"/>
+                  <line x1="16" y1="13" x2="8" y2="13"/>
+                  <line x1="16" y1="17" x2="8" y2="17"/>
+                </svg>
+              </div>
+              <h3>Homework, feedback, and parent logs</h3>
+              <p>Assign homework with image or file attachments and share straight to WhatsApp or any app via the Android share sheet. Keep per-student feedback timelines and a manual parent contact log.</p>
+              <ul class="spec-list">
+                <li>Editable preset feedback tags per student</li>
+                <li>Homework due dates with file attachments</li>
+                <li>Reusable parent announcement templates</li>
+              </ul>
+            </div>
+            <div class="showcase-device">
+              <div class="device-frame">
+                <div class="device-bezel">
+                  <div class="device-camera" aria-hidden="true"></div>
+                  <div class="device-screen" data-slot="04-homework-parents">
+                    <img src="screenshots/04-homework-parents.png" alt="Homework and parent communication screen" loading="lazy">
+                    <div class="slot-placeholder">
+                      <div class="slot-badge">Screenshot Slot 04</div>
+                      <p class="slot-title">Homework &amp; Parents</p>
+                      <p class="slot-desc">Add <code>website/screenshots/04-homework-parents.png</code> showing assignments or parent logs.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="showcase-panel showcase-panel-reverse">
+            <div class="showcase-copy">
+              <div class="feature-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                  <polyline points="14 2 14 8 20 8"/>
+                  <path d="M9 15l2 2 4-4"/>
+                </svg>
+              </div>
+              <h3>3-page result PDF &amp; live Excel workbooks</h3>
+              <p>Export print-ready 3-page PDFs with portrait marks statements, landscape class summaries, and subject-teacher breakdowns — or write an Excel workbook with live formulas.</p>
+              <ul class="spec-list">
+                <li>Configurable export columns and continuation pages</li>
+                <li>Results, Summary, and Subject Teacher XLSX sheets</li>
+                <li>Instant Android share sheet for printing or saving</li>
+              </ul>
+            </div>
+            <div class="showcase-device">
+              <div class="device-frame">
+                <div class="device-bezel">
+                  <div class="device-camera" aria-hidden="true"></div>
+                  <div class="device-screen" data-slot="05-pdf-excel-export">
+                    <img src="screenshots/05-pdf-excel-export.png" alt="3-page result PDF and Excel export preview" loading="lazy">
+                    <div class="slot-placeholder">
+                      <div class="slot-badge">Screenshot Slot 05</div>
+                      <p class="slot-title">PDF &amp; Excel Export</p>
+                      <p class="slot-desc">Add <code>website/screenshots/05-pdf-excel-export.png</code> showing the PDF preview or export menu.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="bento-duo">
+          <div class="bento-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                <circle cx="9" cy="7" r="4"/>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+              </svg>
+            </div>
+            <h3>Roster &amp; Excel/CSV Import</h3>
+            <p>Import existing class lists directly from Excel or CSV with sheet and row-range selection, student photos, and academic session support.</p>
+          </div>
+
+          <div class="bento-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 8v13H3V8"/>
+                <path d="M1 3h22v5H1z"/>
+                <path d="M10 12h4"/>
+              </svg>
+            </div>
+            <h3>Monthly Reports &amp; Zip Backup</h3>
+            <p>Generate monthly CSV, Excel, or PDF reports anytime, and back up or restore your entire database as a validated zip archive.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="offline" class="section">
+      <div class="container">
+        <div class="offline-band">
+          <div class="section-head">
+            <h2>Private by architecture, not by promise.</h2>
+            <p>Helper runs completely on your Android device. No sign-in walls, no subscription, and no background telemetry.</p>
+          </div>
+
+          <div class="trust-grid">
+            <div class="trust-cell">
+              <span class="trust-metric">0</span>
+              <h3>Internet Permissions</h3>
+              <p>The Android manifest declares no <code>INTERNET</code> permission. Your classroom data cannot leave your phone unasked.</p>
+            </div>
+            <div class="trust-cell">
+              <span class="trust-metric">Room</span>
+              <h3>Local SQLite Storage</h3>
+              <p>Built on Android Room and Kotlin Coroutines for instant search, reliable offline writes, and zero loading spinners.</p>
+            </div>
+            <div class="trust-cell">
+              <span class="trust-metric">MIT</span>
+              <h3>Open Source &amp; Signed</h3>
+              <p>Every release APK is built in GitHub Actions, verified with <code>apksigner</code>, and published with full source code.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section cta-section">
+      <div class="container">
+        <div class="cta-box">
+          <img src="assets/logo.png" alt="Helper app icon" width="56" height="56" class="cta-icon">
+          <h2>Leave the spreadsheet on your desk.</h2>
+          <p>Install the signed Android APK directly from GitHub Releases — no Play Store account or build tools required.</p>
+          <div class="cta-actions">
+            <a href="https://github.com/Aariso0/helper/releases/latest" class="btn btn-primary btn-lg" data-apk-download>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              <span>Download Latest APK</span>
+              <span class="version-pill" data-release-tag>v1.3.4</span>
+            </a>
+            <a href="https://github.com/Aariso0/helper/releases/latest" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-lg">
+              <span>Release Notes</span>
+            </a>
+          </div>
+          <p class="cta-status" id="download-status" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/logo.png" alt="Helper app icon" width="22" height="22">
+        <span>Helper · Teacher Classroom App</span>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/Aariso0/helper" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://github.com/Aariso0/helper/releases/latest" target="_blank" rel="noopener noreferrer">Releases</a>
+        <a href="https://github.com/Aariso0/helper/issues" target="_blank" rel="noopener noreferrer">Issues</a>
+        <a href="https://github.com/Aariso0/helper/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
