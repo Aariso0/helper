@@ -88,7 +88,7 @@ code {
   position: sticky;
   top: 0;
   z-index: 40;
-  padding: 14px 24px 0;
+  padding: max(12px, env(safe-area-inset-top)) 24px 0;
 }
 
 .nav-shell {
@@ -253,10 +253,10 @@ code {
 
 .hero-copy h1 {
   margin: 0 0 20px;
-  font-size: clamp(2.6rem, 4.8vw, 4.1rem);
+  font-size: clamp(2.15rem, 4.8vw, 4.1rem);
   font-weight: 700;
-  line-height: 1.04;
-  letter-spacing: -0.038em;
+  line-height: 1.06;
+  letter-spacing: -0.036em;
   color: #ffffff;
   text-wrap: balance;
 }
@@ -493,10 +493,10 @@ code {
 
 .section-head h2 {
   margin: 0 0 12px;
-  font-size: clamp(1.9rem, 3.2vw, 2.65rem);
+  font-size: clamp(1.65rem, 3.2vw, 2.65rem);
   font-weight: 700;
-  line-height: 1.12;
-  letter-spacing: -0.032em;
+  line-height: 1.14;
+  letter-spacing: -0.03em;
   color: #ffffff;
   text-wrap: balance;
 }
@@ -669,9 +669,9 @@ code {
 
 .cta-box h2 {
   margin: 0 0 12px;
-  font-size: clamp(1.9rem, 3.2vw, 2.5rem);
+  font-size: clamp(1.65rem, 3.2vw, 2.5rem);
   font-weight: 700;
-  letter-spacing: -0.032em;
+  letter-spacing: -0.03em;
   color: #ffffff;
 }
 
@@ -756,28 +756,225 @@ code {
 }
 
 @media (max-width: 720px) {
+  .site-header {
+    padding: max(10px, env(safe-area-inset-top)) 14px 0;
+  }
+
+  .nav-shell {
+    padding: 8px 10px 8px 14px;
+    gap: 12px;
+  }
+
   .nav-links {
     display: none;
   }
 
+  .icon-btn {
+    width: 40px;
+    height: 40px;
+  }
+
+  .btn-sm {
+    min-height: 40px;
+    padding: 8px 14px;
+  }
+
+  .container {
+    padding: 0 16px;
+  }
+
   .hero {
-    padding: 44px 0 64px;
+    padding: 36px 0 52px;
+  }
+
+  .hero-grid {
+    gap: 32px;
+  }
+
+  .hero-copy h1 {
+    margin-bottom: 14px;
+    font-size: clamp(2.1rem, 8.2vw, 2.65rem);
+  }
+
+  .hero-lead {
+    font-size: 1rem;
+    line-height: 1.55;
+    margin-bottom: 22px;
+  }
+
+  .hero-meta {
+    margin: 14px 0 24px;
+    font-size: 0.82rem;
+  }
+
+  .command-bar-header {
+    padding: 12px 14px;
+    align-items: flex-start;
+  }
+
+  .command-bar-header svg {
+    margin-top: 3px;
+    flex-shrink: 0;
+  }
+
+  .command-bar-input {
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    line-height: 1.35;
+    font-size: 0.88rem;
   }
 
   .command-list {
     grid-template-columns: 1fr;
+    padding: 8px;
+    gap: 4px;
   }
 
-  .showcase-panel,
+  .command-item {
+    min-height: 46px;
+    padding: 10px 12px;
+  }
+
+  .command-bar-foot {
+    padding: 10px 14px 12px;
+    font-size: 0.82rem;
+  }
+
+  .section {
+    padding: 52px 0;
+  }
+
+  .section-head {
+    margin-bottom: 28px;
+  }
+
+  .section-head p {
+    font-size: 0.98rem;
+  }
+
+  .showcase-stack {
+    gap: 20px;
+  }
+
+  .showcase-panel {
+    padding: 24px 18px;
+    gap: 26px;
+    border-radius: 22px;
+  }
+
+  .showcase-copy h3,
+  .bento-card h3,
+  .trust-cell h3 {
+    font-size: 1.22rem;
+  }
+
+  .spec-list {
+    margin-top: 16px;
+    gap: 8px;
+  }
+
+  .spec-list li {
+    font-size: 0.9rem;
+  }
+
+  .bento-duo {
+    margin-top: 20px;
+    gap: 16px;
+  }
+
+  .bento-card {
+    padding: 24px 20px;
+    border-radius: 20px;
+  }
+
   .offline-band {
-    padding: 28px 22px;
+    padding: 28px 18px;
+    border-radius: 22px;
   }
 
-  .site-header {
-    padding: 12px 16px 0;
+  .trust-grid {
+    gap: 14px;
   }
 
-  .container {
-    padding: 0 18px;
+  .trust-cell {
+    padding: 20px 18px;
+  }
+
+  .cta-section {
+    padding-top: 24px;
+    padding-bottom: 64px;
+  }
+
+  .cta-box {
+    padding: 36px 20px;
+    border-radius: 24px;
+  }
+
+  .site-footer {
+    padding: 24px 0 max(28px, env(safe-area-inset-bottom));
+  }
+}
+
+@media (max-width: 560px) {
+  .kbd-hint {
+    display: none;
+  }
+
+  .hero-actions,
+  .cta-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .hero-actions .btn-lg,
+  .cta-actions .btn-lg {
+    width: 100%;
+    min-height: 48px;
+    padding: 13px 18px;
+  }
+
+  .device-frame {
+    max-width: 264px;
+  }
+
+  .device-bezel {
+    padding: 9px;
+    border-radius: 34px;
+  }
+
+  .device-camera {
+    top: 16px;
+    width: 8px;
+    height: 8px;
+  }
+
+  .device-screen {
+    border-radius: 26px;
+  }
+
+  .footer-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .footer-links {
+    gap: 16px;
+  }
+
+  .footer-links a {
+    padding: 4px 0;
+  }
+}
+
+@media (max-width: 380px) {
+  .device-frame {
+    max-width: 242px;
+  }
+
+  .brand-name {
+    font-size: 0.9rem;
   }
 }
