@@ -12,7 +12,7 @@ Verified from `gradle/libs.versions.toml`, `app/build.gradle.kts`, and `README.m
 - Import & Media: Apache Commons CSV (`1.14.1`), kexcel-android (`0.1.2`), Coil (`3.6.3`)
 - PDF Generation: Android platform `PdfDocument` + `Canvas`
 - SDK Targets: `minSdk 24` (Android 7.0), `targetSdk 37`
-- Current Version: `1.3.4` (`versionCode 7`)
+- Current Version: `1.3.5` (`versionCode 8`)
 
 ## Project Website (`website/`)
 

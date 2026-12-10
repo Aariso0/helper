@@ -508,6 +508,29 @@ class ExamExcelWriterTest {
         )
     }
 
+    @Test
+    fun `conditionalFormatting follows mergeCells in worksheet XML`() {
+        val sheet = entries(workbook())["xl/worksheets/sheet1.xml"].orEmpty()
+        val sheetDataEnd = sheet.indexOf("</sheetData>")
+        val mergeCellsEnd = sheet.indexOf("</mergeCells>")
+        val conditionalStart = sheet.indexOf("<conditionalFormatting")
+        val drawingStart = sheet.indexOf("<drawing")
+
+        assertTrue("sheetData closes", sheetDataEnd >= 0)
+        assertTrue("mergeCells closes", mergeCellsEnd > sheetDataEnd)
+        assertTrue("conditionalFormatting is present", conditionalStart >= 0)
+        assertTrue(
+            "conditionalFormatting must come after </mergeCells> in OOXML CT_Worksheet",
+            conditionalStart > mergeCellsEnd,
+        )
+        if (drawingStart >= 0) {
+            assertTrue(
+                "conditionalFormatting must come before <drawing>",
+                conditionalStart < drawingStart,
+            )
+        }
+    }
+
     /** The `numFmtId` behind a cell's style, read from the written zip. */
     private fun numberFormatId(entries: Map<String, String>, sheetPart: String, cell: String): String? {
         val sheet = entries[sheetPart].orEmpty()

@@ -51,7 +51,8 @@ internal object WorkbookDecoration {
             entries[WORKBOOK_PART] = withRecalcOnLoad(part.decodeToString()).encodeToByteArray()
         }
         if (!failRuleSqref.isNullOrBlank()) {
-            val patchedSheet = sheet.replace("</sheetData>", "</sheetData>${rules(failRuleSqref)}")
+            val anchor = if (sheet.contains("</mergeCells>")) "</mergeCells>" else "</sheetData>"
+            val patchedSheet = sheet.replace(anchor, "$anchor${rules(failRuleSqref)}")
             entries[SHEET_PART] = patchedSheet.encodeToByteArray()
         }
         return writeEntries(entries)
