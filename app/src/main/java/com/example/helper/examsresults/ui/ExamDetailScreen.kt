@@ -668,6 +668,7 @@ private fun EditSubjectDialog(
     onSave: (ExamSubject, String, String) -> Unit,
     onDismiss: () -> Unit,
 ) {
+    var name by remember(subject.id) { mutableStateOf(subject.name) }
     var maxMarks by remember(subject.id) { mutableStateOf(subject.maxMarks.toString()) }
     var passMarks by remember(subject.id) { mutableStateOf(subject.passMarks.toString()) }
     var title by remember(subject.id) { mutableStateOf(subject.title.orEmpty()) }
@@ -676,11 +677,12 @@ private fun EditSubjectDialog(
         mutableStateOf(subject.teacherDesignation.orEmpty())
     }
     var employeeType by remember(subject.id) { mutableStateOf(subject.employeeType.orEmpty()) }
+    val nameValid = name.isNotBlank()
     val max = maxMarks.toIntOrNull()
     val pass = passMarks.toIntOrNull()
     val maxValid = max != null && max > 0
     val passTooHigh = max != null && pass != null && pass > max
-    val canSave = maxValid && pass != null && !passTooHigh
+    val canSave = nameValid && maxValid && pass != null && !passTooHigh
 
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -690,6 +692,21 @@ private fun EditSubjectDialog(
                 modifier = Modifier.verticalScroll(rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
+                OutlinedTextField(
+                    value = name,
+                    onValueChange = { name = it },
+                    label = { Text("Subject") },
+                    modifier = Modifier.fillMaxWidth(),
+                    singleLine = true,
+                    isError = !nameValid,
+                )
+                if (!nameValid) {
+                    Text(
+                        "Subject name can’t be empty.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.error,
+                    )
+                }
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     OutlinedTextField(
                         value = maxMarks,
@@ -763,6 +780,7 @@ private fun EditSubjectDialog(
                 onClick = {
                     onSave(
                         subject.copy(
+                            name = name,
                             title = title,
                             teacherName = teacherName,
                             teacherDesignation = teacherDesignation,
